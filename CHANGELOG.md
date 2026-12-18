@@ -5,6 +5,8 @@ versions: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-18
+
 ### Added
 - `--tight-pauses` (on by default in the CLI and server; library field
   `tighten_pauses`, off for parity): each chunk is generated as its own
@@ -18,8 +20,6 @@ versions: [SemVer](https://semver.org/).
 - tn v0.3.0: Roman numerals in context (`Louis XIV`, `XVIIe siècle`,
   `chapitre IV`), signs before numbers (`(+20 %)`), French `HT`/`TTC`.
 - tn v0.3.1: `St` / `Ste` before a name read "Saint-" / "Sainte-".
-
-### Added
 - Text normalization before synthesis (`normalize.rs`, on by default,
   `--no-normalize` / `POCKET_TTS_NO_NORMALIZE=1` to disable): French and
   English numbers, decimals, times, amounts, `%`, `°C`/`°F`, units, ordinals,
@@ -31,6 +31,10 @@ versions: [SemVer](https://semver.org/).
   numbers glued to letters (`221B`, `Q2`), and `normalize_safe`, which
   leaves ambiguous numbers (codes, phone chains, parenthesized groups) as
   digits for a language model to read; `normalize` example prints either.
+- Release workflow: prebuilt binaries for Linux x86_64/aarch64, Windows
+  x86_64 and macOS aarch64 (Metal) attached to each GitHub release.
+- Platform matrix in the README.
+- Copyright notices (Kyutai, pocket-tts-rs contributors) in `LICENSE`.
 
 ### Changed
 - The normalization rules moved to the `tn` crate
@@ -38,23 +42,15 @@ versions: [SemVer](https://semver.org/).
   with zallama's other TTS engines; `pocket_tts::normalize` re-exports it
   and adds `lang_of_variant`. New in `tn`: `de un` → `d'un` elision,
   pronunciation lexicon (`normalize_text`).
-
-### Fixed
-- French ordinals of numbers ending in `s`: `3e` read "troiième".
-
-### Added
-- Release workflow: prebuilt binaries for Linux x86_64/aarch64, Windows
-  x86_64 and macOS aarch64 (Metal) attached to each GitHub release.
-- Platform matrix in the README.
-- Copyright notices (Kyutai, pocket-tts-rs contributors) in `LICENSE`.
-
-### Changed
 - `build.sh` names artifacts `pocket-tts-<os>-<arch>-<backend>-<version>`
   (`.exe` on Windows).
 - CI runs clippy and tests on Linux, Windows and macOS (Metal) without the
   removed web UI build; no more macOS-only compiler flags.
 - License is MIT only, matching `LICENSE` and the Kyutai original (the
   Apache-2.0 alternative was declared without its license text).
+
+### Fixed
+- French ordinals of numbers ending in `s`: `3e` read "troiième".
 
 ### Removed
 - Docker image, crates.io publish workflow, Codex agent skills and plans,
