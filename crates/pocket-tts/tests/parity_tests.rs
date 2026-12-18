@@ -13,6 +13,32 @@ fn get_project_root() -> PathBuf {
         .to_path_buf()
 }
 
+/// The voice-cloning weights (`kyutai/pocket-tts`) are gated: without a
+/// Hugging Face token the loader falls back to the model without voice
+/// cloning, whose voice conditioning is empty, so the parity references
+/// cannot match. CI without the `HF_TOKEN` secret skips those tests.
+fn voice_cloning_available() -> bool {
+    if std::env::var("HF_TOKEN").is_ok_and(|t| !t.is_empty()) {
+        return true;
+    }
+    let home = std::env::var_os("HF_HOME")
+        .map(PathBuf::from)
+        .or_else(|| dirs_home().map(|h| h.join(".cache/huggingface")));
+    let ok = home.is_some_and(|h| {
+        h.join("token").is_file() || h.join("hub/models--kyutai--pocket-tts").is_dir()
+    });
+    if !ok {
+        eprintln!("Skipping: gated kyutai/pocket-tts weights unavailable (no HF_TOKEN)");
+    }
+    ok
+}
+
+fn dirs_home() -> Option<PathBuf> {
+    std::env::var_os("HOME")
+        .or_else(|| std::env::var_os("USERPROFILE"))
+        .map(PathBuf::from)
+}
+
 fn get_assets_root() -> PathBuf {
     get_project_root().join("assets")
 }
@@ -58,6 +84,9 @@ fn assert_tensors_approx_eq(t1: &Tensor, t2: &Tensor, tolerance: f32) {
 
 #[test]
 fn test_voice_conditioning_parity() {
+    if !voice_cloning_available() {
+        return;
+    }
     let ref_path = get_assets_root().join("ref_voice_conditioning.safetensors");
     if !ref_path.exists() {
         eprintln!("Skipping parity test: {:?} not found", ref_path);
@@ -434,6 +463,9 @@ fn test_input_parity() {
 
 #[test]
 fn test_audio_generation_parity() {
+    if !voice_cloning_available() {
+        return;
+    }
     let ref_path = get_assets_root().join("ref_output.wav");
     if !ref_path.exists() {
         eprintln!("Skipping parity test: {:?} not found", ref_path);
