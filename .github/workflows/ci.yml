@@ -34,10 +34,14 @@ jobs:
             features: "--features pocket-tts-cli/metal"
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      # Replaces the target-cpu=native of .cargo/config.toml: on the macOS
+      # runners it drops AES/SHA2 and ring refuses to build.
+      RUSTFLAGS: ""
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@1.97.1
         with:
           components: clippy
       - run: cargo clippy --workspace --all-targets ${{ matrix.features }} -- -D warnings
-      - run: cargo test --release --workspace
+      # one at a time: parallel tests raced on the Hugging Face download lock
+      - run: cargo test --release --workspace -- --test-threads=1
