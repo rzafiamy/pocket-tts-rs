@@ -17,6 +17,7 @@ versions: [SemVer](https://semver.org/).
   slashes, capitals and line-end pauses (see tn-rs CHANGELOG).
 - tn v0.3.0: Roman numerals in context (`Louis XIV`, `XVIIe siècle`,
   `chapitre IV`), signs before numbers (`(+20 %)`), French `HT`/`TTC`.
+- tn v0.3.1: `St` / `Ste` before a name read "Saint-" / "Sainte-".
 
 ### Added
 - Text normalization before synthesis (`normalize.rs`, on by default,

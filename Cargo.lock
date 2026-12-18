@@ -3623,8 +3623,8 @@ dependencies = [
 
 [[package]]
 name = "tn"
-version = "0.3.0"
-source = "git+https://github.com/rzafiamy/tn-rs?tag=v0.3.0#4f2ea371f060c228c1a6b0f5232b4a81ab554c9a"
+version = "0.3.1"
+source = "git+https://github.com/rzafiamy/tn-rs?tag=v0.3.1#97010a15eedb6202246843fa1fd91922529be72c"
 dependencies = [
  "regex",
 ]
